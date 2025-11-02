@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+
+# Android Studio
+.idea/
+*.iml
+
+# Local configuration
+local.properties
+
+# NDK / CMake
+.externalNativeBuild/
+.cxx/
+
+# Logs and captures
+captures/
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
