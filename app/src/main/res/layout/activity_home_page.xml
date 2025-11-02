@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@color/md_theme_secondaryFixed"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Home_Page">
+
+        <!-- TOP FLOATING APP BAR (ROUNDED) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/topAppBarCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="18dp"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="@dimen/cardview_compat_inset_shadow"
+            app:cardBackgroundColor="?attr/colorSurfaceBright"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <!-- Menu Icon (Left) -->
+                <ImageButton
+                    android:id="@+id/menuButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/menu_48px"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Menu"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"/>
+
+                <!-- App Name (Center) -->
+                <TextView
+                    android:id="@+id/appTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quotes"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/lora_italic_variablefont_wght"
+                    android:textColor="@color/md_theme_onSurfaceVariant"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Account Icon (Right) -->
+                <ImageButton
+                    android:id="@+id/accountButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/person_48px"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Account"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <!-- CENTER QUOTE CARD (BIG, ROUNDED, SHADOW) -->
+        <FrameLayout
+            android:id="@+id/quoteCardContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="120dp"
+            android:layout_marginBottom="95dp"
+            android:padding="20dp">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="80dp"
+                />
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+
+                <ImageButton
+                    android:id="@+id/left_arrow"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="8dp"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    android:contentDescription="Previous quote"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/arrow_left_48px" />
+
+                <View
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/dot_indicator"
+                    android:layout_margin="6dp"
+                    />
+                <View
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/dot_indicator"
+                    android:layout_margin="6dp"
+
+                    />
+
+                <View
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/dot_indicator"
+                    android:layout_margin="6dp"
+                    />
+
+
+                <ImageButton
+                    android:id="@+id/right_arrow"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="8dp"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    android:contentDescription="Next quote"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/arrow_right_48px"
+                    />
+
+
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+
+        <!-- BOTTOM FLOATING NAVIGATION BAR (ROUNDED) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/bottomNavCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="24dp"
+            android:layout_marginBottom="8dp"
+            android:outlineSpotShadowColor="@color/cardview_shadow_end_color"
+            app:cardCornerRadius="32dp"
+            app:cardElevation="@dimen/cardview_compat_inset_shadow"
+            app:cardBackgroundColor="?attr/colorSurfaceBright"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <!-- Home Icon -->
+                <ImageButton
+                    android:id="@+id/homeButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/home_48px"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    android:contentDescription="Home"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/addButton"/>
+
+                <ImageButton
+                    android:id="@+id/addButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/add_48px"
+                    android:contentDescription="add quote"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/homeButton"
+                    app:layout_constraintEnd_toEndOf="@+id/searchButton"/>
+
+
+                <!-- Search Icon -->
+                <ImageButton
+                    android:id="@+id/searchButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/search_48px"
+                    android:contentDescription="Search"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    app:tint="@color/md_theme_onSurfaceVariant"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/addButton"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

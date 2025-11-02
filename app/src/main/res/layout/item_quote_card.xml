@@ -1,0 +1,64 @@
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/quoteCard"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="14dp"
+    android:layout_gravity="center"
+    app:cardCornerRadius="32dp"
+    app:cardElevation="@dimen/cardview_compat_inset_shadow"
+    app:cardBackgroundColor="?attr/colorSurfaceBright"
+    app:strokeWidth="2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="32dp">
+
+        <!-- Quote Text -->
+        <TextView
+            android:id="@+id/quoteText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/playfairdisplay_variablefont_wght"
+            android:lineSpacingExtra="4dp"
+            android:text="The only way to do great work is to love what you do."
+            android:textAlignment="center"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="26sp"
+            app:layout_constraintBottom_toTopOf="@+id/authorDivider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <!-- Small divider line -->
+        <View
+            android:id="@+id/authorDivider"
+            android:layout_width="40dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="24dp"
+            android:background="?attr/colorPrimary"
+            app:layout_constraintBottom_toTopOf="@+id/authorName"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/quoteText" />
+
+        <!-- Author Name -->
+        <TextView
+            android:id="@+id/authorName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lora_variablefont_wght"
+            android:text="Steve Jobs"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>
